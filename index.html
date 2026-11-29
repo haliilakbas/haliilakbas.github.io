@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HALIL AKBAS</title>
+<link rel="icon" href="img/mono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: nocturnal, confident, premium club press kit — few words, big type
+   IDEA: a dark booth lit by red stage light; the venue list scrolls like an LED ticker
+   PICTURE: full-bleed red-lit portrait with the wordmark floating in parallax
+   COLOUR and TYPE: near-black, stage red #e4321b, teal #12c9b1 spark; Archivo expanded black + Archivo
+   LAYOUT: hero, numbers, bio + portrait, remixes, 3-row ticker, gallery scroller, booking, footer */
+:root{color-scheme:dark;--bg:#0b0909;--bg2:#141010;--ink:#f1ece4;--mute:#a59d95;--red:#e4321b;--teal:#12c9b1;--line:rgba(241,236,228,.14)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Archivo",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wide{font-stretch:125%;font-weight:900;letter-spacing:-.01em;line-height:1.02}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}
+.in{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(32px,5vw,52px);margin:0 0 28px;text-wrap:balance}
+.kick{color:var(--red);font-weight:600;font-size:14px;margin:0 0 10px}
+
+/* nav */
+#nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:14px max(5vw,18px);transition:background .3s}
+#nav.solid{background:rgba(11,9,9,.86);backdrop-filter:blur(10px)}
+#nav .mono{width:42px;height:42px;flex:none}
+#nav ul{display:flex;gap:clamp(14px,2.4vw,30px);list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+#nav ul a{text-decoration:none;font-size:14px;font-weight:600;opacity:.85}
+#nav ul a:hover{opacity:1;color:var(--red)}
+@media(max-width:700px){#nav ul .opt{display:none}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:end center;align-content:end;isolation:isolate}
+.hero .bgw{position:absolute;inset:-40px;z-index:-2}
+.hero .bgw img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,9,9,.35) 0%,rgba(11,9,9,0) 30%,rgba(11,9,9,.2) 60%,var(--bg) 98%)}
+.hero .word{width:min(86vw,640px);will-change:transform;filter:drop-shadow(0 10px 40px rgba(0,0,0,.45))}
+.hero .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:min(86vw,640px);margin:18px 0 clamp(28px,5vh,56px);font-weight:600;font-size:15px}
+.hero .meta span:last-child{color:var(--mute)}
+
+/* numbers */
+.facts{padding:clamp(56px,8vw,110px) max(5vw,18px) 0}
+.facts p{max-width:1240px;margin:0 auto;font-size:clamp(26px,4.2vw,56px);line-height:1.18;font-weight:300;color:#8d857d;letter-spacing:-.01em;text-wrap:balance}
+.facts em{font-style:normal;color:var(--ink);font-weight:500}
+.facts b{font-stretch:125%;font-weight:900;color:var(--red);font-size:1.08em;letter-spacing:-.02em}
+.facts b.o{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+
+/* bio */
+.bio{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.bio p{font-size:17px;max-width:62ch;margin:0 0 18px;color:#ddd6cd}
+.bio p strong{color:var(--ink)}
+.bio p.kick{color:var(--red);font-size:14px;margin:0 0 10px}
+.bio figure{margin:0;position:relative;aspect-ratio:4/5;perspective:1100px}
+.tilt{position:relative;width:100%;height:100%;border-radius:4px;overflow:hidden;transform-style:preserve-3d;will-change:transform;box-shadow:0 30px 80px -20px rgba(18,201,177,.35);animation:glow 6s ease-in-out infinite}
+.bw{position:absolute;inset:0;animation:breathe 9s ease-in-out infinite}
+.bw img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .4s;mix-blend-mode:soft-light}
+.bio figure:hover .glare{opacity:1}
+@keyframes breathe{0%,100%{transform:scale(1.04) rotate(0deg)}50%{transform:scale(1.1) rotate(.8deg)}}
+@keyframes glow{0%,100%{box-shadow:0 30px 80px -20px rgba(18,201,177,.28)}50%{box-shadow:0 30px 110px -10px rgba(18,201,177,.5)}}
+@media(prefers-reduced-motion:reduce){.tilt,.bw{animation:none}}
+.tags{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.tags a{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink)}
+.tags a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mute);transition:background .25s}
+.tags a.hot::before{background:var(--red)}
+.tags a::after{content:"";position:absolute;left:15px;right:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.tags a:hover{color:var(--red)}.tags a:hover::after{transform:scaleX(1)}
+@media(max-width:820px){.bio{grid-template-columns:1fr}.bio figure{order:-1;aspect-ratio:1/1}}
+
+/* remixes */
+.rx{border-top:1px solid var(--line)}
+.trk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px clamp(24px,3vw,44px);align-items:center;padding:34px 0;border-bottom:1px solid var(--line)}
+.cov{position:relative;width:clamp(110px,13vw,170px);aspect-ratio:1;flex:none;margin-right:clamp(18px,2.6vw,40px)}
+.cov img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;border-radius:3px;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.cov::before{content:"";position:absolute;z-index:1;inset:4%;border-radius:50%;background:radial-gradient(circle,#e4321b 0 13%,#111 13.5% 15%,#1a1717 15.5% 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.5);background-image:radial-gradient(circle,var(--rc,#e4321b) 0 13%,#0b0b0b 13.5% 16%,transparent 16.5%),repeating-radial-gradient(circle,#2b2626 0 1.5px,#121010 1.5px 4px);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.trk:hover .cov::before{transform:translateX(34%) rotate(200deg)}
+.trk:nth-child(2){--rc:#12c9b1}
+.trk .lab{font-size:13px;color:var(--mute);margin:0 0 10px}
+.trk h3{font-size:clamp(34px,5.4vw,72px);margin:0;line-height:1;transition:color .3s}
+.trk:hover h3{color:var(--red)}
+.trk .who{margin:10px 0 0;color:#cfc8bf;font-size:17px}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.tl{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:600;font-size:14px;color:#cfc8bf;transition:color .2s}
+.tl:hover{color:var(--ink)}
+.tl svg,.btn svg{width:18px;height:18px;fill:currentColor}
+.tl.sp:hover{color:#1ed760}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;transition:.2s}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.songs{margin-top:72px}
+.songs h3{font-size:clamp(26px,3.4vw,40px);margin:0 0 6px}
+.songs .sub{color:var(--mute);margin:0 0 26px;font-size:15px}
+.sl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,4vw,64px);border-top:1px solid var(--line)}
+.sl li.more{display:none}
+.sl.open li.more{display:block;animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.morebtn{margin-top:22px;display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 4px;background:none;border:0;border-bottom:1px solid var(--red);color:var(--ink);font:600 15px/1 "Archivo",sans-serif;cursor:pointer}
+.morebtn span{color:var(--mute);font-weight:400}
+.morebtn:hover{color:var(--red)}
+.sl a{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;align-items:baseline;gap:14px;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .25s,padding .25s}
+.sl a:hover{background:rgba(228,50,27,.08);padding-left:12px}
+.sl .n{font-stretch:125%;font-weight:900;color:var(--mute);font-size:15px}
+.sl li:nth-child(-n+3) .n{color:var(--red)}
+.sl .t{font-weight:700;font-size:18px;line-height:1.25}
+.sl .t small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}
+.sl .d{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl a:hover .t{color:var(--red)}
+@media(max-width:820px){.sl{grid-template-columns:1fr}}
+.profiles{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+@media(max-width:820px){.trk{grid-template-columns:auto minmax(0,1fr)}.trk .links{grid-column:1/-1}}@media(max-width:480px){.trk{grid-template-columns:1fr}.cov{width:150px}}
+
+/* marquee */
+.port{padding-inline:0;overflow:hidden}
+.port .row:last-of-type{margin-bottom:0}
+.port .in{padding-inline:max(5vw,18px)}
+.row{position:relative;border-top:1px solid var(--line);padding:clamp(10px,1.6vw,20px) 0;cursor:default}
+.row:last-of-type{border-bottom:1px solid var(--line)}
+.row .cap{display:block;padding-left:max(5vw,18px);font-size:12px;color:var(--mute);margin-bottom:2px}
+.track{display:flex;width:max-content;will-change:transform}
+.track span{flex:none;font-size:clamp(40px,7.2vw,104px);font-stretch:125%;font-weight:900;line-height:1.05;white-space:nowrap;padding-inline:.35em;color:transparent;-webkit-text-stroke:1.4px rgba(241,236,228,.55);transition:color .35s,-webkit-text-stroke-color .35s}
+.track span:hover{color:var(--red);-webkit-text-stroke-color:var(--red)}
+.track i{flex:none;align-self:center;width:.5em;height:.5em;font-size:clamp(40px,7.2vw,104px);background:url(img/mono.svg) center/contain no-repeat;opacity:.5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* gallery */
+.mason{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);align-items:start;margin-top:8px}
+.mason .col{display:grid;gap:clamp(12px,1.6vw,24px);will-change:transform}
+.mason .col:nth-child(2){margin-top:clamp(40px,9vw,140px)}
+.mason .col:nth-child(3){margin-top:clamp(16px,4vw,60px)}
+.ph-b{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:zoom-in;overflow:hidden;border-radius:2px;transition:opacity .45s}
+.ph-b img{width:100%;height:auto;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.9)}
+.ph-b::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(241,236,228,.08);pointer-events:none}
+.ph-b .no{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:600;color:#fff;opacity:0;transform:translateY(8px);transition:.4s;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.mason:hover .ph-b{opacity:.38}
+.mason .ph-b:hover,.mason .ph-b:focus-visible{opacity:1}
+.ph-b:hover img{transform:scale(1.045);filter:saturate(1.08)}
+.ph-b:hover .no{opacity:1;transform:none}
+.ph-b:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:700px){.mason{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mason .col{display:contents}.ph-b{order:var(--o)}.ph-b img{aspect-ratio:2/3;object-fit:cover}.mason:hover .ph-b{opacity:1}}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,6,6,.94);display:none;place-items:center;padding:56px 16px}
+.lb.open{display:grid}
+.lb img{max-width:min(92vw,1100px);max-height:84vh;width:auto;height:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(241,236,228,.25);background:rgba(11,9,9,.6);color:var(--ink);font-size:20px;cursor:pointer}
+.lb button:hover{background:var(--ink);color:var(--bg)}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;top:50%;translate:0 -50%}.lb .nx{right:14px;top:50%;translate:0 -50%}
+.lb .ct{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+
+/* booking */
+.book{position:relative;overflow:hidden;background:var(--red);color:#fff}
+.book h2{font-size:clamp(40px,8vw,104px);margin-bottom:20px}
+.book p{font-size:18px;max-width:50ch;margin:0 0 28px}
+.book .btn{border-color:rgba(255,255,255,.5)}
+.book .btn.dark{background:#0b0909;border-color:#0b0909}
+.book .btn.dark:hover{background:#fff;color:#0b0909}
+.clist{display:grid;gap:4px;margin-top:30px;font-size:17px}
+.clist span{opacity:.75}
+.clist a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.6)}
+.ph{border-bottom:1px dashed rgba(255,255,255,.6)}
+.book .bigmono{position:absolute;right:-6vw;bottom:-8vw;width:min(46vw,560px);opacity:.14;pointer-events:none}
+
+footer{padding:48px max(5vw,18px) 36px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;border-top:1px solid var(--line)}
+footer img{width:min(320px,70vw)}
+footer .soc{display:flex;gap:10px}
+footer .soc a{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%}
+footer .soc a:hover{background:var(--ink);color:var(--bg)}
+footer .soc svg{width:18px;height:18px;fill:currentColor}
+footer small{color:var(--mute);width:100%}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-ig" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></symbol>
+  <symbol id="i-sp" viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.7.7 0 0 1-1 .3c-2.8-1.7-6.4-2.1-10.6-1.2a.7.7 0 1 1-.3-1.4c4.6-1 8.5-.6 11.6 1.3.4.2.5.7.3 1zm1.5-3.3a.9.9 0 0 1-1.3.3c-3.2-2-8.1-2.6-11.9-1.4a.9.9 0 1 1-.5-1.8c4.3-1.3 9.7-.7 13.4 1.6.4.3.6.8.3 1.3zm.1-3.4C15.3 8.3 8.9 8.1 5.2 9.2a1.1 1.1 0 1 1-.6-2.1c4.3-1.3 11.3-1 15.7 1.6a1.1 1.1 0 0 1-1.2 1.9z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></symbol>
+  <symbol id="i-ap" viewBox="0 0 24 24"><path d="M16.4 1c.1 1.2-.4 2.4-1.1 3.2-.8.9-1.9 1.5-3 1.4-.2-1.1.4-2.3 1.1-3.1.8-.9 2-1.5 3-1.5zm3.9 16.6c-.6 1.3-.9 1.9-1.6 3-1 1.6-2.5 3.5-4.3 3.5-1.6 0-2-1-4.2-1s-2.6 1-4.2 1c-1.8 0-3.2-1.8-4.2-3.4C-.9 16.2-.9 11 1.6 8.3 2.8 6.9 4.5 6.1 6 6.1c1.6 0 2.7 1 4 1s2.1-1 4.1-1c1.4 0 3 .8 4.1 2.1-3.6 2-3 7.2 2.1 9.4z"/></symbol>
+</svg>
+
+<nav id="nav">
+  <a href="#top" aria-label="Ana sayfa"><img class="mono" src="img/mono.svg" alt="HA"></a>
+  <ul>
+    <li><a href="#hakkinda">Hakkında</a></li>
+    <li><a href="#muzik">Müzik</a></li>
+    <li><a href="#portfoy">Portföy</a></li>
+    <li class="opt"><a href="#galeri">Galeri</a></li>
+    <li><a href="#booking">Booking</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="bgw"><img id="pBg" src="img/hero-hq.jpg" alt="Halil Akbaş kırmızı ışık altında"></div>
+  <img id="pWord" class="word" src="img/word.svg" alt="HALIL AKBAS">
+  <div class="meta"><span>DJ &amp; Prodüktör</span><span>İstanbul</span></div>
+</header>
+
+<section class="facts">
+  <p class="rv">Sahnede <b>2016</b>'dan, stüdyoda <b class="o">2020</b>'den beri. <em>Sony Music Turkey</em> ve <em>PDND Müzik</em> etiketleriyle <b>2</b> resmi remiks, lüks otellerden festivallere <b class="o">+40</b> farklı sahne.</p>
+</section>
+
+<section class="band" id="hakkinda">
+  <div class="in bio">
+    <div class="rv">
+      <p class="kick">Hakkında</p>
+      <h2 class="wide">Lüks otellerden festival sahnelerine.</h2>
+      <p><strong>Halil Akbaş</strong>, İstanbul merkezli DJ ve müzik prodüktörüdür. 2016'da başladığı DJ kariyerini 2020'den itibaren prodüksiyon çalışmalarıyla genişleten Akbaş, ağırlıklı olarak <strong>Afro House</strong> ve <strong>Melodic House</strong> türlerinde üretim yapmaktadır.</p>
+      <p>Four Seasons Hotels, Conrad Hotel, Çırağan Palace ve Divan Hotel gibi lüks otellerden Kastel İstanbul, Boaz Middle ve Susona Bodrum'a uzanan geniş bir sahne portföyüne sahiptir. PRYM Fest – Sunset Key, Sabancı Üniversitesi Yaz Festivali ve Akasya Reset Festival'de sahne almış; Mercedes-Benz Welcome Summer Party ve Bosch Oktoberfest gibi global markaların etkinliklerinde performans sergilemiştir.</p>
+      <p>Kastel İstanbul'da dünyaca ünlü DJ ve prodüktör <strong>Genesi</strong>'nin, Boaz Middle'da <strong>Hande Yener</strong>'in performansları öncesinde sahneye çıkmıştır. Sony Music Turkey etiketiyle yayınlanan <strong>Sefo – Yanıbaşımda</strong> ve PDND Müzik etiketiyle yayınlanan <strong>Soner Sarıkabadayı – Unuttun Mu Beni?</strong> için resmi remiksler hazırlamıştır.</p>
+    </div>
+    <figure class="rv" id="bioFig"><div class="tilt" id="bioTilt"><div class="bw"><img id="bioImg" src="img/bio-hq.jpg" alt="Halil Akbaş turkuaz ışıkta, tabure üzerinde" loading="lazy"></div><div class="glare"></div></div></figure>
+  </div>
+</section>
+
+<section class="band" id="muzik">
+  <div class="in">
+    <p class="kick">Müzik</p>
+    <h2 class="wide">Resmi remiksler</h2>
+    <div class="rx">
+      <article class="trk rv">
+        <div class="cov"><img src="img/cov-soner.jpg" alt="Soner Sarıkabadayı – Unuttun Mu Beni? (Halil Akbaş Remix) kapağı" loading="lazy"></div><div><p class="lab">PDND Müzik · Ağustos 2026</p><h3 class="wide">Unuttun Mu Beni?</h3><p class="who">Soner Sarıkabadayı — Halil Akbaş Remix</p></div>
+        <div class="links">
+          <a class="tl sp" href="https://open.spotify.com/intl-tr/track/3i0M9BBZ24lmHvD6qhjvDY"><svg><use href="#i-sp"/></svg>Spotify</a>
+          <a class="tl" href="https://music.apple.com/tm/album/unuttun-mu-beni-feat-soner-sar%C4%B1kabaday%C4%B1-remix-single/6796609801"><svg><use href="#i-ap"/></svg>Apple Music</a>
+          <a class="tl" href="https://www.youtube.com/watch?v=1JTSMCTHCFE"><svg><use href="#i-yt"/></svg>YouTube</a>
+        </div>
+      </article>
+      <article class="trk rv">
+        <div class="cov"><img src="img/cov-sefo.jpg" alt="Sefo – Yanıbaşımda Remix kapağı" loading="lazy"></div><div><p class="lab">Sony Music Turkey · Temmuz 2025 · Yanıbaşımda – Remix EP</p><h3 class="wide">Yanıbaşımda</h3><p class="who">Sefo — Halil Akbaş Remix</p></div>
+        <div class="links">
+          <a class="tl sp" href="https://open.spotify.com/track/2lSunwtPLW6cyUqoh1WlB5"><svg><use href="#i-sp"/></svg>Spotify</a>
+          <a class="tl" href="https://music.apple.com/tr/song/yan%C4%B1ba%C5%9F%C4%B1mda-halil-akba%C5%9F-remix/1823953003?l=tr"><svg><use href="#i-ap"/></svg>Apple Music</a>
+          <a class="tl" href="https://www.youtube.com/watch?v=0BCfUZU559M"><svg><use href="#i-yt"/></svg>YouTube</a>
+        </div>
+      </article>
+    </div>
+    <div class="songs rv">
+      <h3 class="wide" style="margin-bottom:26px">Yayınlanan şarkılar</h3>
+      <ol class="sl" id="songList"><li><a href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><span class="n">1</span><span class="t">Yanıbaşımda (Halil Akbaş Remix)<small>Sefo</small></span><span class="d">3:03</span></a></li><li><a href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><span class="n">2</span><span class="t">Unuttun Mu Beni? (Halil Akbaş Remix)<small>Soner Sarıkabadayı</small></span><span class="d">3:03</span></a></li><li><a href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><span class="n">3</span><span class="t">Solo Vento<small>Halil Akbaş, Berkay Çıtak, Gökhan Kıvırcık</small></span><span class="d">2:43</span></a></li><li><a href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><span class="n">4</span><span class="t">Qarrib<small>Berkay Çıtak, Halil Akbaş, Gökhan Kıvırcık</small></span><span class="d">2:59</span></a></li><li><a href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><span class="n">5</span><span class="t">Stay With Me</span><span class="d">3:32</span></a></li><li class="more"><a href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><span class="n">6</span><span class="t">Moyo (Extended Mix)</span><span class="d">4:04</span></a></li><li class="more"><a href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><span class="n">7</span><span class="t">Fuego</span><span class="d">3:41</span></a></li><li class="more"><a href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><span class="n">8</span><span class="t">Bosphorus<small>Halil Akbaş, Fatih Altınbasak, Ali Deniz Kardelen, Mert Demircioğlu</small></span><span class="d">6:24</span></a></li><li class="more"><a href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><span class="n">9</span><span class="t">Yamba Moyo</span><span class="d">3:27</span></a></li><li class="more"><a href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><span class="n">10</span><span class="t">Horizon</span><span class="d">5:05</span></a></li><li class="more"><a href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><span class="n">11</span><span class="t">Astro (Radio Edit)</span><span class="d">3:15</span></a></li><li class="more"><a href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><span class="n">12</span><span class="t">After Life</span><span class="d">3:40</span></a></li><li class="more"><a href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><span class="n">13</span><span class="t">Gala</span><span class="d">6:58</span></a></li><li class="more"><a href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><span class="n">14</span><span class="t">Disco Lights</span><span class="d">5:54</span></a></li><li class="more"><a href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><span class="n">15</span><span class="t">Blessings</span><span class="d">5:23</span></a></li></ol>
+      <button class="morebtn" id="moreBtn" aria-expanded="false" aria-controls="songList">Devamını gör <span>+10 şarkı</span></button>
+    </div>
+    <div class="profiles">
+      <a class="btn" href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><svg><use href="#i-sp"/></svg>This Is Halil Akbas</a>
+      <a class="btn" href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr"><svg><use href="#i-sp"/></svg>Spotify sanatçı profili</a>
+      <a class="btn" href="https://www.youtube.com/@haliilakbasmusic"><svg><use href="#i-yt"/></svg>YouTube kanalı</a>
+    </div>
+  </div>
+</section>
+
+<section class="band port" id="portfoy">
+  <div class="in"><p class="kick">Portföy</p><h2 class="wide">Sahne aldığı yerler</h2></div>
+  <div class="row" data-speed="0.55" data-dir="-1"><span class="cap">Oteller</span><div class="track"></div></div>
+  <div class="row" data-speed="0.45" data-dir="1"><span class="cap">Mekânlar</span><div class="track"></div></div>
+  <div class="row" data-speed="0.6" data-dir="-1"><span class="cap">Festivaller, markalar ve özel etkinlikler</span><div class="track"></div></div>
+  <ul class="sr" id="srList"></ul>
+</section>
+
+<section class="band" id="galeri">
+  <div class="in">
+    <p class="kick">Galeri</p><h2 class="wide">Basın fotoğrafları</h2>
+    <div class="mason" id="gal"><div class="col"><button class="ph-b" data-i="0" style="--o:1" aria-label="Büyüt: Turuncu fonda deri ceketli portre"><img src="img/g2-hq.jpg" alt="Turuncu fonda deri ceketli portre" loading="lazy"><span class="no">1 / 6</span></button><button class="ph-b" data-i="3" style="--o:6" aria-label="Büyüt: Kırmızı perde önünde oturan portre"><img src="img/g5-hq.jpg" alt="Kırmızı perde önünde oturan portre" loading="lazy"><span class="no">4 / 6</span></button></div><div class="col"><button class="ph-b" data-i="1" style="--o:2" aria-label="Büyüt: Siyah fonda ışık halkası içinde profil"><img src="img/g4-hq.jpg" alt="Siyah fonda ışık halkası içinde profil" loading="lazy"><span class="no">2 / 6</span></button><button class="ph-b" data-i="4" style="--o:4" aria-label="Büyüt: Kırmızı ışıklı stüdyoda balıkgözü çekim"><img src="img/g8-hq.jpg" alt="Kırmızı ışıklı stüdyoda balıkgözü çekim" loading="lazy"><span class="no">5 / 6</span></button></div><div class="col"><button class="ph-b" data-i="2" style="--o:3" aria-label="Büyüt: Kırmızı ışıkta yakın portre"><img src="img/g1-hq.jpg" alt="Kırmızı ışıkta yakın portre" loading="lazy"><span class="no">3 / 6</span></button><button class="ph-b" data-i="5" style="--o:5" aria-label="Büyüt: Yeşil fonda ışık halkası içinde portre"><img src="img/g7-hq.jpg" alt="Yeşil fonda ışık halkası içinde portre" loading="lazy"><span class="no">6 / 6</span></button></div></div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici">
+  <img id="lbImg" alt="">
+  <button class="x" id="lbX" aria-label="Kapat">✕</button><button class="pv" id="lbP" aria-label="Önceki">←</button><button class="nx" id="lbN" aria-label="Sonraki">→</button>
+  <div class="ct" id="lbC"></div>
+</div>
+
+<section class="band book" id="booking">
+  <img class="bigmono" src="img/mono.svg" alt="">
+  <div class="in" style="position:relative">
+    <h2 class="wide">Booking</h2>
+    <p>Bir etkinlik, bir iş birliği ya da sadece bir merhaba için; her türlü soru ve teklifiniz için iletişime geçebilirsiniz.</p>
+    <div class="links">
+      <a class="btn dark" href="mailto:booking@halilakbas.com">Mail gönder</a>
+      <a class="btn" href="https://www.instagram.com/haliilakbas/"><svg><use href="#i-ig"/></svg>Instagram'dan yazın</a>
+    </div>
+    <div class="clist">
+      <div><span>E-posta: </span><a href="mailto:booking@halilakbas.com"><b>booking@halilakbas.com</b></a></div>
+      <div><span>Instagram: </span><b>@haliilakbas</b></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="img/lockup.svg" alt="HALIL AKBAS">
+  <div class="soc">
+    <a href="https://www.instagram.com/haliilakbas/" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+    <a href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr" aria-label="Spotify"><svg><use href="#i-sp"/></svg></a>
+    <a href="https://www.youtube.com/@haliilakbasmusic" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+  </div>
+  <small>© 2026 Halil Akbaş · İstanbul</small>
+</footer>
+
+<script>
+{
+const rows=[
+  ["FOUR SEASONS HOTELS","RAFFLES İSTANBUL","CONRAD HOTEL","ÇIRAĞAN PALACE","RÜYA RESTAURANT","DIVAN HOTEL","SUSONA BODRUM · FRANKIE POOL","ORIENT OCCIDENT · ROOF MEZOPOTAMYA","LALE OTEL"],
+  ["KASTEL İSTANBUL","BOAZ MIDDLE","DEKK AKMERKEZ","MAC ONE FİŞEKHANE","ESPRESSOLAB ROASTERY","BEAT İSTANBUL","SORTIE İSTANBUL","MIDPOINT","NADA SAPANCA"],
+  ["PRYM FEST · SUNSET KEY","MERCEDES-BENZ WELCOME SUMMER PARTY","BOSCH OKTOBERFEST BURSA","ZORLU CENTER CHRISTMAS MARKET","SABANCI ÜNİVERSİTESİ YAZ FESTİVALİ","AKASYA RESET FESTIVAL","PRIVATE EVENTS","PRIVATE YACHT PARTIES"]
+];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const els=[...document.querySelectorAll('.row')];
+document.getElementById('srList').innerHTML=rows.flat().map(t=>'<li>'+t+'</li>').join('');
+const state=els.map((row,i)=>{
+  const tr=row.querySelector('.track');
+  const set=rows[i].map(t=>'<span>'+t+'</span><i></i>').join('');
+  tr.innerHTML=set+set+set;
+  tr.setAttribute('aria-hidden','true');
+  const s={tr,x:0,v:+row.dataset.speed,base:+row.dataset.speed,target:+row.dataset.speed,dir:+row.dataset.dir,w:0};
+  row.addEventListener('mouseenter',()=>s.target=s.base*.15);
+  row.addEventListener('mouseleave',()=>s.target=s.base);
+  return s;
+});
+const measure=()=>state.forEach(s=>s.w=s.tr.scrollWidth/3);
+measure();addEventListener('resize',measure);
+document.fonts&&document.fonts.ready.then(measure);
+
+/* hero parallax */
+const bg=document.getElementById('pBg'),word=document.getElementById('pWord');
+let mx=0,my=0,cx=0,cy=0,sy=0;
+const fine=matchMedia('(pointer:fine)').matches;
+if(fine)addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+addEventListener('scroll',()=>{sy=scrollY;document.getElementById('nav').classList.toggle('solid',sy>40)},{passive:true});
+
+let last=performance.now();
+function loop(t){
+  const dt=Math.min(50,t-last);last=t;
+  if(!reduce){
+    state.forEach(s=>{
+      s.v+=(s.target-s.v)*.06;
+      s.x+=s.v*s.dir*dt*.06;
+      if(s.w){if(s.x<=-s.w)s.x+=s.w;if(s.x>0)s.x-=s.w}
+      s.tr.style.transform='translate3d('+s.x+'px,0,0)';
+    });
+    cx+=(mx-cx)*.07;cy+=(my-cy)*.07;
+    if(sy<innerHeight*1.2){
+      bg.style.transform='translate3d('+(-cx*36)+'px,'+(-cy*28+sy*.25)+'px,0) scale(1.06)';
+      word.style.transform='translate3d('+(cx*70)+'px,'+(cy*36-sy*.12)+'px,0)';
+    }
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* songs */
+const mb=document.getElementById('moreBtn'),sl=document.getElementById('songList');
+mb.addEventListener('click',()=>{const o=sl.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.innerHTML=o?'Daha az göster':'Devamını gör <span>+10 şarkı</span>';if(!o)sl.scrollIntoView({block:'nearest'})});
+/* bio motion */
+const bf=document.getElementById('bioFig'),bt=document.getElementById('bioTilt'),bi=document.getElementById('bioImg');
+let tx=0,ty=0,ctx=0,cty=0;
+if(fine&&!reduce){bf.addEventListener('mousemove',e=>{const r=bf.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;tx=(px-.5)*14;ty=(py-.5)*-14;bt.style.setProperty('--gx',px*100+'%');bt.style.setProperty('--gy',py*100+'%')});bf.addEventListener('mouseleave',()=>{tx=0;ty=0})}
+(function bl(){ctx+=(tx-ctx)*.08;cty+=(ty-cty)*.08;bt.style.transform='rotateY('+ctx+'deg) rotateX('+cty+'deg)';if(!reduce){const r=bf.getBoundingClientRect();const p=(r.top+r.height/2-innerHeight/2)/innerHeight;bi.style.transform='translate3d('+(-ctx*1.2)+'px,'+(-9+p*-14)+'%,0)'}requestAnimationFrame(bl)})();
+/* gallery */
+const btns=[...document.querySelectorAll('.ph-b')].sort((a,b)=>a.dataset.i-b.dataset.i);
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbC=document.getElementById('lbC');
+let cur=0,lastFocus=null;
+const show=i=>{cur=(i+btns.length)%btns.length;const im=btns[cur].querySelector('img');lbImg.src=im.src;lbImg.alt=im.alt;lbC.textContent=(cur+1)+' / '+btns.length};
+const openLb=i=>{lastFocus=document.activeElement;show(i);lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbX').focus()};
+const closeLb=()=>{lb.classList.remove('open');document.body.style.overflow='';lastFocus&&lastFocus.focus()};
+btns.forEach(b=>b.addEventListener('click',()=>openLb(+b.dataset.i)));
+document.getElementById('lbX').onclick=closeLb;
+document.getElementById('lbP').onclick=()=>show(cur-1);
+document.getElementById('lbN').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+const cols=[...document.querySelectorAll('.mason .col')],sp=[-.06,.07,-.025],gal=document.getElementById('gal');
+const colPar=()=>{if(reduce||innerWidth<=700){cols.forEach(c=>c.style.transform='');return}const r=gal.getBoundingClientRect();const d=(r.top+r.height/2)-innerHeight/2;cols.forEach((c,i)=>c.style.transform='translate3d(0,'+(d*sp[i])+'px,0)')};
+addEventListener('scroll',colPar,{passive:true});addEventListener('resize',colPar);colPar();
+}
+</script>
+<script>
+{
+/* always open at the top; in-page links scroll without changing the URL */
+try{history.scrollRestoration='manual'}catch(e){}
+const top0=()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);document.documentElement.style.scrollBehavior=''};
+top0();addEventListener('load',()=>{top0();requestAnimationFrame(top0);setTimeout(top0,60);setTimeout(top0,300)});addEventListener('pageshow',top0);if(location.hash){addEventListener('hashchange',()=>{},{once:true})}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const id=a.getAttribute('href').slice(1);const t=id&&id!=='top'?document.getElementById(id):null;if(t)t.scrollIntoView({behavior:'smooth'});else scrollTo({top:0,behavior:'smooth'})});
+}
+</script>
+</body>
+</html>
