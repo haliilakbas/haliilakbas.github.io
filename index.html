@@ -129,7 +129,8 @@ h2{font-size:clamp(32px,5vw,52px);margin:0 0 28px;text-wrap:balance}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* gallery */
-.mason{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);align-items:start;margin-top:8px}
+.mason{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);align-items:start;margin-top:8px;padding-top:64px}
+#galeri h2{position:relative;z-index:2}
 .mason .col{display:grid;gap:clamp(12px,1.6vw,24px);will-change:transform}
 .mason .col:nth-child(2){margin-top:clamp(40px,9vw,140px)}
 .mason .col:nth-child(3){margin-top:clamp(16px,4vw,60px)}
@@ -142,7 +143,7 @@ h2{font-size:clamp(32px,5vw,52px);margin:0 0 28px;text-wrap:balance}
 .ph-b:hover img{transform:scale(1.045);filter:saturate(1.08)}
 .ph-b:hover .no{opacity:1;transform:none}
 .ph-b:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-@media(max-width:700px){.mason{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mason .col{display:contents}.ph-b{order:var(--o)}.ph-b img{aspect-ratio:2/3;object-fit:cover}.mason:hover .ph-b{opacity:1}}
+@media(max-width:700px){.mason{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:0}.mason .col{display:contents}.ph-b{order:var(--o)}.ph-b img{aspect-ratio:2/3;object-fit:cover}.mason:hover .ph-b{opacity:1}}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(8,6,6,.94);display:none;place-items:center;padding:56px 16px}
 .lb.open{display:grid}
 .lb img{max-width:min(92vw,1100px);max-height:84vh;width:auto;height:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
@@ -378,7 +379,7 @@ document.getElementById('lbN').onclick=()=>show(cur+1);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 const cols=[...document.querySelectorAll('.mason .col')],sp=[-.06,.07,-.025],gal=document.getElementById('gal');
-const colPar=()=>{if(reduce||innerWidth<=700){cols.forEach(c=>c.style.transform='');return}const r=gal.getBoundingClientRect();const d=(r.top+r.height/2)-innerHeight/2;cols.forEach((c,i)=>c.style.transform='translate3d(0,'+(d*sp[i])+'px,0)')};
+const colPar=()=>{if(reduce||innerWidth<=700){cols.forEach(c=>c.style.transform='');return}const r=gal.getBoundingClientRect();const d=(r.top+r.height/2)-innerHeight/2;cols.forEach((c,i)=>c.style.transform='translate3d(0,'+Math.max(-56,Math.min(56,d*sp[i]))+'px,0)')};
 addEventListener('scroll',colPar,{passive:true});addEventListener('resize',colPar);colPar();
 }
 </script>
