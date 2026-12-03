@@ -35,6 +35,10 @@ h2{font-size:clamp(32px,5vw,52px);margin:0 0 28px;text-wrap:balance}
 #nav ul a{text-decoration:none;font-size:14px;font-weight:600;opacity:.85}
 #nav ul a:hover{opacity:1;color:var(--red)}
 @media(max-width:700px){#nav ul .opt{display:none}}
+#nav .lang{flex:none;min-width:44px;height:36px;padding:0 12px;border-radius:99px;border:1px solid rgba(241,236,228,.35);background:none;color:var(--ink);font:700 13px/1 "Archivo",sans-serif;letter-spacing:.04em;cursor:pointer;transition:.2s}
+#nav .lang:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:700px){#nav{gap:12px}#nav ul{gap:12px}}
+
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:end center;align-content:end;isolation:isolate}
@@ -190,32 +194,33 @@ footer small{color:var(--mute);width:100%}
 <nav id="nav">
   <a href="#top" aria-label="Ana sayfa"><img class="mono" src="img/mono.svg" alt="HA"></a>
   <ul>
-    <li><a href="#hakkinda">Hakkında</a></li>
-    <li><a href="#muzik">Müzik</a></li>
-    <li><a href="#portfoy">Portföy</a></li>
-    <li class="opt"><a href="#galeri">Galeri</a></li>
+    <li><a href="#hakkinda" data-t="nav1">Hakkında</a></li>
+    <li><a href="#muzik" data-t="nav2">Müzik</a></li>
+    <li><a href="#portfoy" data-t="nav3">Portföy</a></li>
+    <li class="opt"><a href="#galeri" data-t="nav4">Galeri</a></li>
     <li><a href="#booking">Booking</a></li>
   </ul>
+  <button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button>
 </nav>
 
 <header class="hero" id="top">
   <div class="bgw"><img id="pBg" src="img/hero-hq.jpg" alt="Halil Akbaş kırmızı ışık altında"></div>
   <img id="pWord" class="word" src="img/word.svg" alt="HALIL AKBAS">
-  <div class="meta"><span>DJ &amp; Prodüktör</span><span>İstanbul</span></div>
+  <div class="meta"><span data-t="role">DJ &amp; Prodüktör</span><span>İstanbul</span></div>
 </header>
 
 <section class="facts">
-  <p class="rv">Sahnede <b>2016</b>'dan, stüdyoda <b class="o">2020</b>'den beri. <em>Sony Music Turkey</em> ve <em>PDND Müzik</em> etiketleriyle <b>2</b> resmi remiks, lüks otellerden festivallere <b class="o">+40</b> farklı sahne.</p>
+  <p class="rv" data-t="facts">Sahnede <b>2016</b>'dan, stüdyoda <b class="o">2020</b>'den beri. <em>Sony Music Turkey</em> ve <em>PDND Müzik</em> etiketleriyle <b>2</b> resmi remiks, lüks otellerden festivallere <b class="o">+40</b> farklı sahne.</p>
 </section>
 
 <section class="band" id="hakkinda">
   <div class="in bio">
     <div class="rv">
-      <p class="kick">Hakkında</p>
-      <h2 class="wide">Lüks otellerden festival sahnelerine.</h2>
-      <p><strong>Halil Akbaş</strong>, İstanbul merkezli DJ ve müzik prodüktörüdür. 2016'da başladığı DJ kariyerini 2020'den itibaren prodüksiyon çalışmalarıyla genişleten Akbaş, ağırlıklı olarak <strong>Afro House</strong> ve <strong>Melodic House</strong> türlerinde üretim yapmaktadır.</p>
-      <p>Four Seasons Hotels, The St. Regis İstanbul, Raffles İstanbul, Conrad Hotel, Çırağan Palace ve Divan Hotel gibi lüks otellerden Roof Mezzepotamia, Kastel İstanbul, Boaz Middle ve Susona Bodrum'a uzanan geniş bir sahne portföyüne sahiptir. PRYM Fest – Sunset Key, Sabancı Üniversitesi Yaz Festivali ve Akasya Reset Festival'de sahne almış; Mercedes-Benz Welcome Summer Party, Bosch Oktoberfest ve Swarovski gibi global markaların etkinliklerinde performans sergilemiştir.</p>
-      <p>Kastel İstanbul'da dünyaca ünlü DJ ve prodüktör <strong>Genesi</strong>'nin, Boaz Middle'da <strong>Hande Yener</strong>'in performansları öncesinde sahneye çıkmıştır. Sony Music Turkey etiketiyle yayınlanan <strong>Sefo – Yanıbaşımda</strong> ve PDND Müzik etiketiyle yayınlanan <strong>Soner Sarıkabadayı – Unuttun Mu Beni?</strong> için resmi remiksler hazırlamıştır.</p>
+      <p class="kick" data-t="k1">Hakkında</p>
+      <h2 class="wide" data-t="h1">Lüks otellerden festival sahnelerine.</h2>
+      <p data-t="b1"><strong>Halil Akbaş</strong>, İstanbul merkezli DJ ve müzik prodüktörüdür. 2016'da başladığı DJ kariyerini 2020'den itibaren prodüksiyon çalışmalarıyla genişleten Akbaş, ağırlıklı olarak <strong>Afro House</strong> ve <strong>Melodic House</strong> türlerinde üretim yapmaktadır.</p>
+      <p data-t="b2">Four Seasons Hotels, The St. Regis İstanbul, Raffles İstanbul, Conrad Hotel, Çırağan Palace ve Divan Hotel gibi lüks otellerden Roof Mezzepotamia, Kastel İstanbul, Boaz Middle ve Susona Bodrum'a uzanan geniş bir sahne portföyüne sahiptir. PRYM Fest – Sunset Key, Sabancı Üniversitesi Yaz Festivali ve Akasya Reset Festival'de sahne almış; Mercedes-Benz Welcome Summer Party, Bosch Oktoberfest ve Swarovski gibi global markaların etkinliklerinde performans sergilemiştir.</p>
+      <p data-t="b3">Kastel İstanbul'da dünyaca ünlü DJ ve prodüktör <strong>Genesi</strong>'nin, Boaz Middle'da <strong>Hande Yener</strong>'in performansları öncesinde sahneye çıkmıştır. Sony Music Turkey etiketiyle yayınlanan <strong>Sefo – Yanıbaşımda</strong> ve PDND Müzik etiketiyle yayınlanan <strong>Soner Sarıkabadayı – Unuttun Mu Beni?</strong> için resmi remiksler hazırlamıştır.</p>
     </div>
     <figure class="rv" id="bioFig"><div class="tilt" id="bioTilt"><div class="bw"><img id="bioImg" src="img/bio-hq.jpg" alt="Halil Akbaş turkuaz ışıkta, tabure üzerinde" loading="lazy"></div><div class="glare"></div></div></figure>
   </div>
@@ -223,11 +228,11 @@ footer small{color:var(--mute);width:100%}
 
 <section class="band" id="muzik">
   <div class="in">
-    <p class="kick">Müzik</p>
-    <h2 class="wide">Resmi remiksler</h2>
+    <p class="kick" data-t="k2">Müzik</p>
+    <h2 class="wide" data-t="h2">Resmi remiksler</h2>
     <div class="rx">
       <article class="trk rv">
-        <div class="cov"><img src="img/cov-soner.jpg" alt="Soner Sarıkabadayı – Unuttun Mu Beni? (Halil Akbaş Remix) kapağı" loading="lazy"></div><div><p class="lab">PDND Müzik · Ağustos 2026</p><h3 class="wide">Unuttun Mu Beni?</h3><p class="who">Soner Sarıkabadayı — Halil Akbaş Remix</p></div>
+        <div class="cov"><img src="img/cov-soner.jpg" alt="Soner Sarıkabadayı – Unuttun Mu Beni? (Halil Akbaş Remix) kapağı" loading="lazy"></div><div><p class="lab" data-t="lab1">PDND Müzik · Ağustos 2026</p><h3 class="wide">Unuttun Mu Beni?</h3><p class="who">Soner Sarıkabadayı — Halil Akbaş Remix</p></div>
         <div class="links">
           <a class="tl sp" href="https://open.spotify.com/intl-tr/track/3i0M9BBZ24lmHvD6qhjvDY"><svg><use href="#i-sp"/></svg>Spotify</a>
           <a class="tl" href="https://music.apple.com/tm/album/unuttun-mu-beni-feat-soner-sar%C4%B1kabaday%C4%B1-remix-single/6796609801"><svg><use href="#i-ap"/></svg>Apple Music</a>
@@ -235,7 +240,7 @@ footer small{color:var(--mute);width:100%}
         </div>
       </article>
       <article class="trk rv">
-        <div class="cov"><img src="img/cov-sefo.jpg" alt="Sefo – Yanıbaşımda Remix kapağı" loading="lazy"></div><div><p class="lab">Sony Music Turkey · Temmuz 2025 · Yanıbaşımda – Remix EP</p><h3 class="wide">Yanıbaşımda</h3><p class="who">Sefo — Halil Akbaş Remix</p></div>
+        <div class="cov"><img src="img/cov-sefo.jpg" alt="Sefo – Yanıbaşımda Remix kapağı" loading="lazy"></div><div><p class="lab" data-t="lab2">Sony Music Turkey · Temmuz 2025 · Yanıbaşımda – Remix EP</p><h3 class="wide">Yanıbaşımda</h3><p class="who">Sefo — Halil Akbaş Remix</p></div>
         <div class="links">
           <a class="tl sp" href="https://open.spotify.com/track/2lSunwtPLW6cyUqoh1WlB5"><svg><use href="#i-sp"/></svg>Spotify</a>
           <a class="tl" href="https://music.apple.com/tr/song/yan%C4%B1ba%C5%9F%C4%B1mda-halil-akba%C5%9F-remix/1823953003?l=tr"><svg><use href="#i-ap"/></svg>Apple Music</a>
@@ -244,29 +249,29 @@ footer small{color:var(--mute);width:100%}
       </article>
     </div>
     <div class="songs rv">
-      <h3 class="wide" style="margin-bottom:26px">Yayınlanan şarkılar</h3>
+      <h3 class="wide" style="margin-bottom:26px" data-t="h3">Yayınlanan şarkılar</h3>
       <ol class="sl" id="songList"><li><a href="https://open.spotify.com/track/2lSunwtPLW6cyUqoh1WlB5"><span class="n">1</span><span class="t">Yanıbaşımda (Halil Akbaş Remix)<small>Sefo</small></span></a></li><li><a href="https://open.spotify.com/intl-tr/track/3i0M9BBZ24lmHvD6qhjvDY"><span class="n">2</span><span class="t">Unuttun Mu Beni? (Halil Akbaş Remix)<small>Soner Sarıkabadayı</small></span></a></li><li><a href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr"><span class="n">3</span><span class="t">Solo Vento<small>Halil Akbaş, Berkay Çıtak, Gökhan Kıvırcık</small></span></a></li><li><a href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr"><span class="n">4</span><span class="t">Qarrib<small>Berkay Çıtak, Halil Akbaş, Gökhan Kıvırcık</small></span></a></li><li><a href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr"><span class="n">5</span><span class="t">Stay With Me</span></a></li><li class="more"><a href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr"><span class="n">6</span><span class="t">Moyo (Extended Mix)</span></a></li><li class="more"><a href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr"><span class="n">7</span><span class="t">Fuego</span></a></li><li class="more"><a href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr"><span class="n">8</span><span class="t">Bosphorus<small>Halil Akbaş, Fatih Altınbasak, Ali Deniz Kardelen, Mert Demircioğlu</small></span></a></li><li class="more"><a href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr"><span class="n">9</span><span class="t">Yamba Moyo</span></a></li><li class="more"><a href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr"><span class="n">10</span><span class="t">Horizon</span></a></li><li class="more"><a href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr"><span class="n">11</span><span class="t">Astro (Radio Edit)</span></a></li><li class="more"><a href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr"><span class="n">12</span><span class="t">After Life</span></a></li><li class="more"><a href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr"><span class="n">13</span><span class="t">Gala</span></a></li><li class="more"><a href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr"><span class="n">14</span><span class="t">Disco Lights</span></a></li><li class="more"><a href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr"><span class="n">15</span><span class="t">Blessings</span></a></li></ol>
-      <button class="morebtn" id="moreBtn" aria-expanded="false" aria-controls="songList">Devamını gör <span>+10 şarkı</span></button>
+      <button class="morebtn" id="moreBtn" aria-expanded="false" aria-controls="songList" data-t="more">Devamını gör <span>+10 şarkı</span></button>
     </div>
     <div class="profiles">
       <a class="btn" href="https://open.spotify.com/playlist/37i9dQZF1DZ06evO37uqmF"><svg><use href="#i-sp"/></svg>This Is Halil Akbas</a>
-      <a class="btn" href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr"><svg><use href="#i-sp"/></svg>Spotify sanatçı profili</a>
-      <a class="btn" href="https://www.youtube.com/@haliilakbasmusic"><svg><use href="#i-yt"/></svg>YouTube kanalı</a>
+      <a class="btn" href="https://open.spotify.com/artist/5j0hILMTNP4mrKDtEAPaZr"><svg><use href="#i-sp"/></svg><span data-t="sp">Spotify sanatçı profili</span></a>
+      <a class="btn" href="https://www.youtube.com/@haliilakbasmusic"><svg><use href="#i-yt"/></svg><span data-t="yt">YouTube kanalı</span></a>
     </div>
   </div>
 </section>
 
 <section class="band port" id="portfoy">
-  <div class="in"><p class="kick">Portföy</p><h2 class="wide">Sahne aldığı yerler</h2></div>
-  <div class="row" data-speed="0.55" data-dir="-1"><span class="cap">Oteller</span><div class="track"></div></div>
-  <div class="row" data-speed="0.45" data-dir="1"><span class="cap">Mekânlar</span><div class="track"></div></div>
-  <div class="row" data-speed="0.6" data-dir="-1"><span class="cap">Festivaller, markalar ve özel etkinlikler</span><div class="track"></div></div>
+  <div class="in"><p class="kick" data-t="k3">Portföy</p><h2 class="wide" data-t="h4">Sahne aldığı yerler</h2></div>
+  <div class="row" data-speed="0.55" data-dir="-1"><span class="cap" data-t="c1">Oteller</span><div class="track"></div></div>
+  <div class="row" data-speed="0.45" data-dir="1"><span class="cap" data-t="c2">Mekânlar</span><div class="track"></div></div>
+  <div class="row" data-speed="0.6" data-dir="-1"><span class="cap" data-t="c3">Festivaller, markalar ve özel etkinlikler</span><div class="track"></div></div>
   <ul class="sr" id="srList"></ul>
 </section>
 
 <section class="band" id="galeri">
   <div class="in">
-    <p class="kick">Galeri</p><h2 class="wide">Basın fotoğrafları</h2>
+    <p class="kick" data-t="k4">Galeri</p><h2 class="wide" data-t="h5">Basın fotoğrafları</h2>
     <div class="mason" id="gal"><div class="col"><button class="ph-b" data-i="0" style="--o:1" aria-label="Büyüt: Turuncu fonda deri ceketli portre"><img src="img/g2-hq.jpg" alt="Turuncu fonda deri ceketli portre" loading="lazy"><span class="no">1 / 6</span></button><button class="ph-b" data-i="3" style="--o:6" aria-label="Büyüt: Kırmızı perde önünde oturan portre"><img src="img/g5-hq.jpg" alt="Kırmızı perde önünde oturan portre" loading="lazy"><span class="no">4 / 6</span></button></div><div class="col"><button class="ph-b" data-i="1" style="--o:2" aria-label="Büyüt: Siyah fonda ışık halkası içinde profil"><img src="img/g4-hq.jpg" alt="Siyah fonda ışık halkası içinde profil" loading="lazy"><span class="no">2 / 6</span></button><button class="ph-b" data-i="4" style="--o:4" aria-label="Büyüt: Kırmızı ışıklı stüdyoda balıkgözü çekim"><img src="img/g8-hq.jpg" alt="Kırmızı ışıklı stüdyoda balıkgözü çekim" loading="lazy"><span class="no">5 / 6</span></button></div><div class="col"><button class="ph-b" data-i="2" style="--o:3" aria-label="Büyüt: Kırmızı ışıkta yakın portre"><img src="img/g1-hq.jpg" alt="Kırmızı ışıkta yakın portre" loading="lazy"><span class="no">3 / 6</span></button><button class="ph-b" data-i="5" style="--o:5" aria-label="Büyüt: Yeşil fonda ışık halkası içinde portre"><img src="img/g7-hq.jpg" alt="Yeşil fonda ışık halkası içinde portre" loading="lazy"><span class="no">6 / 6</span></button></div></div>
   </div>
 </section>
@@ -280,13 +285,13 @@ footer small{color:var(--mute);width:100%}
   <img class="bigmono" src="img/mono.svg" alt="">
   <div class="in" style="position:relative">
     <h2 class="wide">Booking</h2>
-    <p>Bir etkinlik, bir iş birliği ya da sadece bir merhaba için; her türlü soru ve teklifiniz için iletişime geçebilirsiniz.</p>
+    <p data-t="bk">Bir etkinlik, bir iş birliği ya da sadece bir merhaba için; her türlü soru ve teklifiniz için iletişime geçebilirsiniz.</p>
     <div class="links">
-      <a class="btn dark" href="mailto:booking@haliilakbas.com">Mail gönder</a>
-      <a class="btn" href="https://www.instagram.com/haliilakbas/"><svg><use href="#i-ig"/></svg>Instagram'dan yazın</a>
+      <a class="btn dark" href="mailto:booking@haliilakbas.com" data-t="mail">Mail gönder</a>
+      <a class="btn" href="https://www.instagram.com/haliilakbas/"><svg><use href="#i-ig"/></svg><span data-t="ig">Instagram'dan yazın</span></a>
     </div>
     <div class="clist">
-      <div><span>E-posta: </span><a href="mailto:booking@haliilakbas.com"><b>booking@haliilakbas.com</b></a></div>
+      <div><span data-t="em">E-posta: </span><a href="mailto:booking@haliilakbas.com"><b>booking@haliilakbas.com</b></a></div>
       <div><span>Instagram: </span><b>@haliilakbas</b></div>
     </div>
   </div>
@@ -357,9 +362,28 @@ requestAnimationFrame(loop);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
+/* language */
+const EN={nav1:'About',nav2:'Music',nav3:'Portfolio',nav4:'Gallery',role:'DJ &amp; Producer',
+facts:"On stage since <b>2016</b>, in the studio since <b class=\"o\">2020</b>. <b>2</b> official remixes on <em>Sony Music Turkey</em> and <em>PDND Müzik</em>, and <b class=\"o\">+40</b> stages from luxury hotels to festivals.",
+k1:'About',h1:'From luxury hotels to festival stages.',
+b1:"<strong>Halil Akbaş</strong> is an Istanbul-based DJ and music producer. Starting his DJ career in 2016 and expanding into production in 2020, he works mainly in <strong>Afro House</strong> and <strong>Melodic House</strong>.",
+b2:"His stage portfolio ranges from luxury hotels such as Four Seasons Hotels, The St. Regis Istanbul, Raffles Istanbul, Conrad Hotel, Çırağan Palace and Divan Hotel to Roof Mezzepotamia, Kastel Istanbul, Boaz Middle and Susona Bodrum. He has performed at PRYM Fest – Sunset Key, Sabancı University Summer Festival and Akasya Reset Festival, and at events for global brands including the Mercedes-Benz Welcome Summer Party, Bosch Oktoberfest and Swarovski.",
+b3:"He has opened for world-renowned DJ and producer <strong>Genesi</strong> at Kastel Istanbul and for <strong>Hande Yener</strong> at Boaz Middle. He has produced official remixes of <strong>Sefo – Yanıbaşımda</strong>, released on Sony Music Turkey, and <strong>Soner Sarıkabadayı – Unuttun Mu Beni?</strong>, released on PDND Müzik.",
+k2:'Music',h2:'Official remixes',lab1:'PDND Müzik · August 2026',lab2:'Sony Music Turkey · July 2025 · Yanıbaşımda – Remix EP',
+h3:'Released tracks',more:'Show more <span>+10 tracks</span>',less:'Show less',sp:'Spotify artist profile',yt:'YouTube channel',
+k3:'Portfolio',h4:'Where he has played',c1:'Hotels',c2:'Venues',c3:'Festivals, brands and private events',k4:'Gallery',h5:'Press photos',
+bk:'For an event, a collaboration or just to say hello, get in touch with any question or proposal.',mail:'Send an email',ig:'Message on Instagram',em:'Email: '};
+const TR={less:'Daha az göster'};
+document.querySelectorAll('[data-t]').forEach(e=>TR[e.dataset.t]=e.innerHTML);
+let lang='tr';try{lang=localStorage.getItem('lang')||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en')}catch(e){}
+function T(k){return (lang==='en'?EN:TR)[k]}
+const lb2=document.getElementById('langBtn');
+function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>{const v=(l==='en'?EN:TR)[e.dataset.t];if(v!=null)e.innerHTML=v});const mbt=document.getElementById('moreBtn'),open=document.getElementById('songList').classList.contains('open');mbt.innerHTML=T(open?'less':'more');lb2.textContent=l==='en'?'TR':'EN';lb2.setAttribute('aria-label',l==='en'?'Türkçeye geç':'Switch to English');try{localStorage.setItem('lang',l)}catch(e){}}
+lb2.addEventListener('click',()=>setLang(lang==='en'?'tr':'en'));
+if(lang==='en')setLang('en');
 /* songs */
 const mb=document.getElementById('moreBtn'),sl=document.getElementById('songList');
-mb.addEventListener('click',()=>{const o=sl.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.innerHTML=o?'Daha az göster':'Devamını gör <span>+10 şarkı</span>';if(!o)sl.scrollIntoView({block:'nearest'})});
+mb.addEventListener('click',()=>{const o=sl.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.innerHTML=o?T('less'):T('more');if(!o)sl.scrollIntoView({block:'nearest'})});
 /* bio motion */
 const bf=document.getElementById('bioFig'),bt=document.getElementById('bioTilt'),bi=document.getElementById('bioImg');
 let tx=0,ty=0,ctx=0,cty=0;
